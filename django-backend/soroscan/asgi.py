@@ -28,6 +28,8 @@ from soroscan.subscription_middleware import (  # noqa: E402
 )
 from strawberry.channels import GraphQLWSConsumer  # noqa: E402
 
+import utils.transport
+import utils.session
 # Create the GraphQL WebSocket consumer with rate limiting
 graphql_ws_consumer = SubscriptionRateLimitMiddleware(
     GraphQLWSConsumer.as_asgi(schema=schema)
